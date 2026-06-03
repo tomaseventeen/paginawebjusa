@@ -1,26 +1,218 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Cartografía · Terreno · Obra */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --jusa-navy: #152420;
+  --jusa-terrain: #2a4238;
+  --jusa-blue: #d4642a;
+  --jusa-amber: #e8952f;
+  --jusa-accent: #a8c256;
+  --jusa-lime: #c9e265;
+  --jusa-light: #ebe6d9;
+  --jusa-paper: #f2ece2;
+  --jusa-dark: #0a100e;
+  --background: #f2ece2;
+  --foreground: #152420;
+  --stripe: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 8px,
+    rgba(212, 100, 42, 0.06) 8px,
+    rgba(212, 100, 42, 0.06) 16px
+  );
+}
+
+.dark {
+  --background: #0a100e;
+  --foreground: #ebe6d9;
+  --jusa-paper: #141c18;
 }
 
 @theme inline {
+  --color-jusa-navy: #152420;
+  --color-jusa-terrain: #2a4238;
+  --color-jusa-blue: #d4642a;
+  --color-jusa-amber: #e8952f;
+  --color-jusa-accent: #a8c256;
+  --color-jusa-lime: #c9e265;
+  --color-jusa-dark: #0a100e;
+  --color-jusa-light: #ebe6d9;
+  --color-jusa-paper: var(--jusa-paper);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-dm);
+  --font-display: var(--font-barlow);
+  --font-mono: var(--font-jetbrains);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-dm), system-ui, sans-serif;
+  background-image: var(--stripe);
+}
+
+.font-display {
+  font-family: var(--font-barlow), system-ui, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.section-padding {
+  @apply py-20 md:py-28;
+}
+
+/* Tarjeta estilo plano de levantamiento */
+.survey-card {
+  @apply relative overflow-hidden rounded-sm border-2 border-jusa-navy/15 bg-jusa-paper shadow-[4px_4px_0_0_rgba(21,36,32,0.12)] transition-all duration-300;
+  @apply dark:border-jusa-accent/20 dark:bg-jusa-terrain/40 dark:shadow-[4px_4px_0_0_rgba(168,194,86,0.15)];
+}
+
+.survey-card:hover {
+  @apply -translate-y-1 border-jusa-amber/50 shadow-[6px_6px_0_0_rgba(212,100,42,0.25)];
+}
+
+.survey-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--jusa-amber), var(--jusa-blue), var(--jusa-accent));
+}
+
+/* Botones obra */
+.btn-survey {
+  @apply relative inline-flex items-center justify-center gap-2 overflow-hidden font-display font-bold uppercase tracking-wider;
+  @apply bg-jusa-blue text-white shadow-[3px_3px_0_0_#152420];
+  @apply transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0_0_#152420];
+}
+
+.btn-survey-outline {
+  @apply border-2 border-jusa-navy/30 bg-transparent font-display font-bold uppercase tracking-wider text-jusa-navy;
+  @apply shadow-[3px_3px_0_0_rgba(21,36,32,0.2)] transition-all hover:border-jusa-amber hover:text-jusa-blue;
+  @apply dark:border-jusa-accent/40 dark:text-jusa-light dark:shadow-[3px_3px_0_0_rgba(168,194,86,0.2)];
+}
+
+.topo-section-bg {
+  @apply relative bg-jusa-paper;
+}
+
+.dark .topo-section-bg {
+  @apply bg-jusa-dark;
+}
+
+.form-label {
+  @apply mb-1.5 block font-mono text-xs font-semibold uppercase tracking-wider text-jusa-navy dark:text-jusa-accent;
+}
+
+.form-input {
+  @apply w-full rounded-sm border-2 border-jusa-navy/20 bg-white px-4 py-3 text-jusa-navy;
+  @apply transition-colors focus:border-jusa-amber focus:outline-none focus:ring-2 focus:ring-jusa-amber/30;
+  @apply dark:border-jusa-accent/25 dark:bg-jusa-terrain/30 dark:text-jusa-light dark:focus:border-jusa-lime dark:focus:ring-jusa-lime/20;
+}
+
+.form-error {
+  @apply mt-1 text-xs text-red-600 dark:text-red-400;
+}
+
+/* Franja tipo cinta de seguridad en obra */
+.caution-stripe {
+  background: repeating-linear-gradient(
+    -45deg,
+    #e8952f,
+    #e8952f 12px,
+    #152420 12px,
+    #152420 24px
+  );
+}
+
+/* Hero — animaciones CSS (funcionan sin depender solo de Framer) */
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes contour-pulse {
+  0%,
+  100% {
+    opacity: 0.08;
+  }
+  50% {
+    opacity: 0.24;
+  }
+}
+
+@keyframes lidar-blink {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.6);
+  }
+}
+
+@keyframes float-drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(24px, -14px);
+  }
+}
+
+@keyframes coord-float {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+.hero-animate-in {
+  animation: hero-fade-up 0.9s ease-out both;
+}
+
+.hero-animate-in-delay {
+  animation: hero-fade-up 0.9s ease-out 0.15s both;
+}
+
+.hero-animate-in-delay-2 {
+  animation: hero-fade-up 0.9s ease-out 0.3s both;
+}
+
+.hero-contour {
+  animation: contour-pulse 4s ease-in-out infinite;
+}
+
+.hero-lidar-point {
+  animation: lidar-blink 2.5s ease-in-out infinite;
+}
+
+.hero-drift {
+  animation: float-drift 9s ease-in-out infinite;
+}
+
+.hero-coord {
+  animation: coord-float 3.5s ease-in-out infinite;
 }

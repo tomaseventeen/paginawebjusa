@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# JUSA TOPOGRAFÍA — Sitio Web Corporativo
 
-## Getting Started
+Página web corporativa profesional para **JUSA TOPOGRAFÍA**, empresa de servicios topográficos, GNSS, fotogrametría y LiDAR.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router)
+- **TypeScript**
+- **Tailwind CSS v4**
+- **Framer Motion**
+- **React Hook Form** + **Zod**
+- **Lucide Icons**
+
+## Inicio rápido
 
 ```bash
+cd jusa-topografia
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Comando        | Descripción              |
+|----------------|--------------------------|
+| `npm run dev`  | Servidor de desarrollo   |
+| `npm run build`| Build de producción      |
+| `npm run start`| Servidor de producción   |
+| `npm run lint` | ESLint                   |
 
-## Learn More
+## Configuración
 
-To learn more about Next.js, take a look at the following resources:
+1. Copia `.env.example` a `.env.local`
+2. Ajusta `NEXT_PUBLIC_SITE_URL` con tu dominio
+3. Edita contacto y redes en `src/lib/constants.ts`
+4. Ajusta tarifas del cotizador en `src/lib/quoter.ts` (`QUOTER_CONFIG`)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Estructura
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+├── app/              # Rutas y layout
+├── components/
+│   ├── animations/   # Fondo animado del hero
+│   ├── layout/       # Header, Footer
+│   ├── providers/    # Dark mode
+│   ├── sections/     # Secciones de la página
+│   └── ui/           # Componentes reutilizables
+├── hooks/
+└── lib/              # Constantes, cotizador, utilidades
+```
 
-## Deploy on Vercel
+## Secciones
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Hero animado
+- Sobre nosotros + estadísticas
+- Servicios (4 tecnologías)
+- Entregables
+- Galería de proyectos con filtro
+- Proceso de trabajo (timeline)
+- Cotizador inteligente
+- FAQ
+- Contacto + mapa
+- Dark mode
+- SEO (metadata, OG, sitemap, JSON-LD)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Despliegue
+
+Compatible con **Vercel**, **Netlify** o cualquier hosting Node.js:
+
+```bash
+npm run build
+npm run start
+```
+
+## Licencia
+
+Proyecto privado — © JUSA TOPOGRAFÍA
